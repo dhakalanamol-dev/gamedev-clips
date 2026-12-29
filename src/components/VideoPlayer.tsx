@@ -3,9 +3,9 @@
 import { useCallback, useState } from "react";
 import type { Video } from "@/data/videos";
 
-export function VideoPlayer({ video }: { video: Video }) {
+export function VideoPlayer({ video, start }: { video: Video; start?: number }) {
   // `request` changes on every click, so picking the same moment twice still seeks.
-  const [seek, setSeek] = useState({ seconds: 0, request: 0 });
+  const [seek, setSeek] = useState({ seconds: start ?? 0, request: start === undefined ? 0 : 1 });
   const [visible, setVisible] = useState(false);
 
   // Next.js can keep a previous page hidden instead of unmounting it.
@@ -17,6 +17,12 @@ export function VideoPlayer({ video }: { video: Video }) {
 
   const jumpTo = (seconds: number) => setSeek((s) => ({ seconds, request: s.request + 1 }));
   const total = video.duration.split(":").reduce((sum, part) => sum * 60 + Number(part), 0);
+
+  const current = seek.request > 0 ? video.keyMoments.findIndex((m) => m.seconds === seek.seconds) : -1;
+  const step = (by: number) => {
+    const next = video.keyMoments[current + by];
+    if (next) jumpTo(next.seconds);
+  };
 
   const src = `https://www.youtube-nocookie.com/embed/${video.youtubeId}?start=${seek.seconds}&autoplay=${seek.request > 0 ? 1 : 0}`;
 
@@ -52,7 +58,14 @@ export function VideoPlayer({ video }: { video: Video }) {
               />
             ))}
           </div>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="mb-3 flex items-center justify-between gap-2 text-sm">
+            <button type="button" onClick={() => step(-1)} disabled={current <= 0} className="cursor-pointer text-accent disabled:opacity-30">← Prev</button>
+            <p aria-live="polite" className="truncate text-muted">
+              {current < 0 ? "Pick a moment" : `${current + 1}/${video.keyMoments.length} · ${video.keyMoments[current].category}`}
+            </p>
+            <button type="button" onClick={() => step(1)} disabled={current === video.keyMoments.length - 1} className="cursor-pointer text-accent disabled:opacity-30">Next →</button>
+          </div>
+          <ul className="grid max-h-96 gap-2 overflow-y-auto p-1 sm:grid-cols-2 lg:grid-cols-1">
             {video.keyMoments.map((moment) => (
               <li key={moment.seconds}>
                 <button

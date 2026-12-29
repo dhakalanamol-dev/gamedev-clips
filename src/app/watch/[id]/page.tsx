@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { VideoCard } from "@/components/VideoCard";
+import { LinkedPlayer } from "@/components/LinkedPlayer";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { videos } from "@/data/videos";
 
@@ -26,7 +27,9 @@ async function Watch({ params }: Props) {
   return (
     <>
       <div className={video.keyMoments.length > 0 ? "" : "mx-auto max-w-4xl"}>
-        <VideoPlayer key={video.id} video={video} />
+        <Suspense fallback={<VideoPlayer video={video} />}>
+          <LinkedPlayer video={video} />
+        </Suspense>
         <h1 className="mt-6 text-2xl font-semibold">{video.title}</h1>
         <p className="mt-1 text-sm text-muted">
           {video.creator} · {video.game} · {video.views.toLocaleString("en-US")} views (29 Dec 2026)
