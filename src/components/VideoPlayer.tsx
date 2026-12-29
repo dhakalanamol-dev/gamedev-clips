@@ -3,9 +3,9 @@
 import { useCallback, useState } from "react";
 import type { Video } from "@/data/videos";
 
-export function VideoPlayer({ video }: { video: Video }) {
+export function VideoPlayer({ video, start }: { video: Video; start?: number }) {
   // `request` changes on every click, so picking the same moment twice still seeks.
-  const [seek, setSeek] = useState({ seconds: 0, request: 0 });
+  const [seek, setSeek] = useState({ seconds: start ?? 0, request: start === undefined ? 0 : 1 });
   const [visible, setVisible] = useState(false);
 
   // Next.js can keep a previous page hidden instead of unmounting it.
