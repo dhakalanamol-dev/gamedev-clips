@@ -1,12 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Thumbnail } from "@/components/Thumbnail";
 import type { Video } from "@/data/videos";
 
 export function VideoCard({ video, featured = false }: { video: Video; featured?: boolean }) {
   return (
     <Link href={`/watch/${video.id}`} className={`group block ${featured ? "md:grid md:grid-cols-5 md:items-center md:gap-8" : ""}`}>
       <div className={`relative aspect-video overflow-hidden rounded-md bg-surface ${featured ? "md:col-span-3" : ""}`}>
-        <Image
+        <Thumbnail
           src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`}
           alt=""
           fill
