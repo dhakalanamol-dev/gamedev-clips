@@ -15,6 +15,9 @@ export function VideoPlayer({ video }: { video: Video }) {
     return () => setVisible(false);
   }, []);
 
+  const jumpTo = (seconds: number) => setSeek((s) => ({ seconds, request: s.request + 1 }));
+  const total = video.duration.split(":").reduce((sum, part) => sum * 60 + Number(part), 0);
+
   const src = `https://www.youtube-nocookie.com/embed/${video.youtubeId}?start=${seek.seconds}&autoplay=${seek.request > 0 ? 1 : 0}`;
 
   return (
@@ -34,13 +37,27 @@ export function VideoPlayer({ video }: { video: Video }) {
       </div>
       {video.keyMoments.length > 0 && (
         <section className="mt-5">
-          <h2 className="mb-3 font-semibold">Key Moments</h2>
+          <h2 className="font-semibold">Key Moments</h2>
+          <div className="relative mx-2 my-3 h-6">
+            <div className="absolute inset-x-0 top-1/2 h-px bg-white/20" />
+            {video.keyMoments.map((moment) => (
+              <button
+                key={moment.seconds}
+                type="button"
+                onClick={() => jumpTo(moment.seconds)}
+                aria-label={`Jump to ${moment.time}, ${moment.label}`}
+                title={`${moment.time} ${moment.label}`}
+                style={{ left: `${(moment.seconds / total) * 100}%` }}
+                className="absolute top-0 h-6 w-2 -translate-x-1/2 cursor-pointer rounded-sm bg-accent hover:scale-y-125"
+              />
+            ))}
+          </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {video.keyMoments.map((moment) => (
               <li key={moment.seconds}>
                 <button
                   type="button"
-                  onClick={() => setSeek((s) => ({ seconds: moment.seconds, request: s.request + 1 }))}
+                  onClick={() => jumpTo(moment.seconds)}
                   aria-pressed={seek.request > 0 && seek.seconds === moment.seconds}
                   className="flex w-full cursor-pointer gap-3 rounded-md border border-white/10 bg-surface px-3 py-2 text-left text-sm hover:border-accent aria-pressed:border-accent"
                 >
