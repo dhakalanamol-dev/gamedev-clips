@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { MomentCard } from "@/components/MomentCard";
+import { Thumbnail } from "@/components/Thumbnail";
 import type { Moment } from "@/data/moments";
 import { categories, games } from "@/data/videos";
 
@@ -31,9 +32,34 @@ export function MomentExplorer({ moments }: { moments: Moment[] }) {
         </select>
       </div>
       <p role="status" className="mb-4 font-mono text-xs uppercase text-muted">{results.length} moments</p>
-      <ul className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-        {results.map((m) => <li key={m.id}><MomentCard moment={m} /></li>)}
-      </ul>
+      {[...new Set(results.map((m) => m.videoId))].map((videoId) => {
+        const group = results.filter((m) => m.videoId === videoId);
+        const { youtubeId, videoTitle, creator, game } = group[0];
+        return (
+          <section key={videoId} className="border-t border-white/10 py-8">
+            <div className="mb-4 flex items-center gap-4">
+              <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-md bg-surface sm:w-44">
+                <Thumbnail src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt="" fill sizes="176px" className="object-cover" />
+              </div>
+              <div>
+                <h2 className="font-semibold">{videoTitle}</h2>
+                <p className="mt-1 text-sm text-muted">{creator} · {game} · {group.length} shown</p>
+              </div>
+            </div>
+            <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {group.map((m) => (
+                <li key={m.id}>
+                  <Link href={`/watch/${videoId}?t=${m.seconds}`} className="flex h-full items-baseline gap-3 rounded-md border border-white/10 bg-surface px-3 py-2 text-sm hover:border-accent">
+                    <span className="w-11 shrink-0 font-mono text-accent">{m.time}</span>
+                    <span className="flex-1">{m.label}</span>
+                    <span className="text-xs text-muted">{m.category}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </>
   );
 }
