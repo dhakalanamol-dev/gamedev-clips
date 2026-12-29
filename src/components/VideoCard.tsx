@@ -17,7 +17,6 @@ export function VideoCard({ video, featured = false }: { video: Video; featured?
         <span className="absolute bottom-2 right-2 rounded bg-black/80 px-1.5 py-0.5 text-xs">{video.duration}</span>
       </div>
       <div className={featured ? "mt-3 md:col-span-2 md:mt-0" : "mt-3"}>
-        {featured && <p className="mb-2 text-sm font-medium text-accent">Community pick</p>}
         <h3 className={`font-semibold group-hover:text-accent ${featured ? "text-2xl md:text-3xl" : "line-clamp-2"}`}>{video.title}</h3>
         <p className="mt-1 text-sm text-muted">{video.creator} · {video.game}</p>
         {video.keyMoments.length > 0 && <p className="mt-1 text-sm text-muted">{video.keyMoments.length} key {video.keyMoments.length === 1 ? "moment" : "moments"}</p>}
