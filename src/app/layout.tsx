@@ -17,10 +17,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${body.variable} ${display.variable} ${mono.variable}`}>
       <body className="min-h-screen antialiased">
         <header className="border-b border-white/10">
-          <Link href="/" className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-4 font-semibold">
-            <span aria-hidden className="rounded bg-accent px-1.5 text-sm font-bold text-black">GG</span>
-            GameDEV Clips
-          </Link>
+          <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+            <Link href="/" className="flex items-center gap-2 font-semibold">
+              <span aria-hidden className="rounded-sm bg-accent px-1.5 text-sm font-bold text-black">GG</span>
+              GameDEV Clips
+            </Link>
+            <Link href="/#discover" className="text-sm text-muted hover:text-accent">Discover</Link>
+          </nav>
         </header>
         {children}
       </body>
