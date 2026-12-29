@@ -25,7 +25,7 @@ async function Watch({ params }: Props) {
 
   return (
     <>
-      <div className="max-w-4xl">
+      <div className={video.keyMoments.length > 0 ? "" : "mx-auto max-w-4xl"}>
         <VideoPlayer key={video.id} video={video} />
         <h1 className="mt-6 text-2xl font-semibold">{video.title}</h1>
         <p className="mt-1 text-sm text-muted">

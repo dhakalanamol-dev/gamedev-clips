@@ -21,8 +21,8 @@ export function VideoPlayer({ video }: { video: Video }) {
   const src = `https://www.youtube-nocookie.com/embed/${video.youtubeId}?start=${seek.seconds}&autoplay=${seek.request > 0 ? 1 : 0}`;
 
   return (
-    <div ref={trackVisibility}>
-      <div className="aspect-video overflow-hidden rounded-md bg-surface">
+    <div ref={trackVisibility} className={video.keyMoments.length > 0 ? "lg:grid lg:grid-cols-3 lg:items-start lg:gap-8" : ""}>
+      <div className="aspect-video overflow-hidden rounded-md bg-surface lg:col-span-2">
         {visible && (
           <iframe
             key={seek.request}
@@ -36,7 +36,7 @@ export function VideoPlayer({ video }: { video: Video }) {
         )}
       </div>
       {video.keyMoments.length > 0 && (
-        <section className="mt-5">
+        <section className="mt-5 lg:mt-0">
           <h2 className="font-semibold">Key Moments</h2>
           <div className="relative mx-2 my-3 h-6">
             <div className="absolute inset-x-0 top-1/2 h-px bg-white/20" />
@@ -52,7 +52,7 @@ export function VideoPlayer({ video }: { video: Video }) {
               />
             ))}
           </div>
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
             {video.keyMoments.map((moment) => (
               <li key={moment.seconds}>
                 <button
