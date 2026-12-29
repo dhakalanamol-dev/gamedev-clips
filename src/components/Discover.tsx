@@ -16,7 +16,7 @@ export function Discover({ videos }: { videos: Video[] }) {
   const reset = () => { setGame("All"); setQuery(""); };
 
   return (
-    <section id="discover" className="mt-12 scroll-mt-6">
+    <section id="discover" className="mt-12 scroll-mt-20">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-semibold">Discover</h2>
         <input

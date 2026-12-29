@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${body.variable} ${display.variable} ${mono.variable}`}>
       <body className="min-h-screen antialiased">
-        <header className="border-b border-white/10">
+        <header className="sticky top-0 z-20 border-b border-white/10 bg-[#171918]">
           <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
             <Link href="/" className="flex items-center gap-2 font-semibold">
               <span aria-hidden className="rounded-sm bg-accent px-1.5 text-sm font-bold text-black">GG</span>
