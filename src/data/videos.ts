@@ -177,4 +177,17 @@ export const videos: Video[] = [
     description: "Long shots, free kicks and late winners.",
     keyMoments: [],
   },
+  {
+    id: "fc27-best-goals", youtubeId: "v-bm6ia_aS4", game: "EA SPORTS FC", duration: "8:07", views: 710471,
+    title: "FC 27 | TOP 20 GOALS #1 (INSANE)",
+    creator: "Noori",
+    description: "A countdown of standout FC 27 goals.",
+    keyMoments: [
+      { time: "0:00", seconds: 0, label: "Opening highlights", category: "goal" },
+      { time: "1:04", seconds: 64, label: "Champions League drama", category: "goal" },
+      { time: "2:19", seconds: 139, label: "League competition action", category: "goal" },
+      { time: "3:34", seconds: 214, label: "Special strikes and set pieces", category: "goal" },
+      { time: "5:11", seconds: 311, label: "Star players and iconic goals", category: "goal" },
+    ],
+  },
 ];
