@@ -20,7 +20,7 @@ export function VideoCard({ video, featured = false }: { video: Video; featured?
         {featured && <p className="mb-2 text-sm font-medium text-accent">Community pick</p>}
         <h3 className={`font-semibold group-hover:text-accent ${featured ? "text-2xl md:text-3xl" : "line-clamp-2"}`}>{video.title}</h3>
         <p className="mt-1 text-sm text-muted">{video.creator} · {video.game}</p>
-        {video.keyMoments.length > 0 && <p className="mt-1 text-sm text-muted">{video.keyMoments.length} key moments</p>}
+        {video.keyMoments.length > 0 && <p className="mt-1 text-sm text-muted">{video.keyMoments.length} key {video.keyMoments.length === 1 ? "moment" : "moments"}</p>}
       </div>
     </Link>
   );
