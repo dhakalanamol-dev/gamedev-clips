@@ -25,13 +25,6 @@ The goal was not simply to recreate a video-sharing platform, but to experiment 
 ## Stack
 Next.js (App Router), React, TypeScript, Tailwind CSS. No backend or API keys.
 
-## Run locally
-```bash
-npm install
-npm run dev
-```
-Open http://localhost:3000. Run `npm run lint` and `npm run build` before pushing.
-
 ## How it works
 - `src/data/videos.ts` is the single source of truth for videos and moments.
 - `src/data/moments.ts` derives a flat moment list, so video details aren't duplicated.
