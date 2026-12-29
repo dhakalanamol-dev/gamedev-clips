@@ -1,8 +1,17 @@
 # GameDEV Clips
 
-A curated gaming video hub where players discover gameplay by game and jump straight to the best moments. Built for DWIT Gaming Club.
+A curated gaming video hub where players discover gameplay by game and jump straight to the best moments.
 
 **Live:** https://gamedev-clips.vercel.app
+
+## Why GameDEV Clips?
+Gaming content is spread across countless videos, creators and platforms. Finding a particular clutch, goal or memorable gameplay moment often means searching through an entire video.
+
+GameDEV Clips explores a more focused approach to gaming content discovery: organising videos around their games while making individual highlights directly accessible.
+
+Built for DWIT Gaming Club, the project combines video discovery, timestamp-based navigation and manually curated collections into one experience.
+
+The goal was not simply to recreate a video-sharing platform, but to experiment with a different way of discovering and exploring gaming content.
 
 ## Features
 - Featured community pick and a responsive video grid
