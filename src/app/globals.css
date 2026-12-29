@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-meta);
   --color-surface: #242725;
   --color-accent: #d76b4d;
   --color-muted: #8795a0;
 }
 
 :root { color-scheme: dark; }
-body { background: #171918; color: #e9e5dc; font-family: system-ui, sans-serif; }
+body { background: #171918; color: #e9e5dc; font-family: var(--font-body), sans-serif; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-heading), sans-serif; }
