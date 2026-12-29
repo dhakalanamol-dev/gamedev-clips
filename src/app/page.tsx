@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Discover } from "@/components/Discover";
 import { VideoCard } from "@/components/VideoCard";
 import { videos } from "@/data/videos";
 
@@ -15,12 +16,7 @@ export default function Home() {
         <VideoCard video={featured} featured />
         <Link href={`/watch/${featured.id}`} className="mt-5 inline-block font-mono text-sm uppercase text-accent hover:underline">Watch feature ↗</Link>
       </section>
-      <h2 className="mb-5 mt-12 text-lg font-semibold">Discover</h2>
-      <ul className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-        {rest.map((video) => (
-          <li key={video.id}><VideoCard video={video} /></li>
-        ))}
-      </ul>
+      <Discover videos={rest} />
     </main>
   );
 }

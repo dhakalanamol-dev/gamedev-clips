@@ -1,0 +1,35 @@
+"use client";
+
+import { useState } from "react";
+import { VideoCard } from "@/components/VideoCard";
+import { games, type Game, type Video } from "@/data/videos";
+
+export function Discover({ videos }: { videos: Video[] }) {
+  const [game, setGame] = useState<Game | "All">("All");
+
+  const results = videos.filter((v) => game === "All" || v.game === game);
+
+  return (
+    <section id="discover" className="mt-12 scroll-mt-6">
+      <h2 className="text-2xl font-semibold">Discover</h2>
+      <div className="mb-8 mt-4 flex gap-6 overflow-x-auto border-b border-white/10">
+        {(["All", ...games] as const).map((g) => (
+          <button
+            key={g}
+            type="button"
+            onClick={() => setGame(g)}
+            aria-pressed={game === g}
+            className="shrink-0 cursor-pointer border-b-2 border-transparent px-1 py-3 font-mono text-xs uppercase tracking-wider text-muted hover:text-accent aria-pressed:border-accent aria-pressed:text-inherit"
+          >
+            {g}
+          </button>
+        ))}
+      </div>
+      <ul className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {results.map((video) => (
+          <li key={video.id}><VideoCard video={video} /></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
