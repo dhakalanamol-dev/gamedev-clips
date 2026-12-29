@@ -10,6 +10,7 @@ export function MomentExplorer({ moments }: { moments: Moment[] }) {
   const [game, setGame] = useState("All games");
   const [category, setCategory] = useState("All types");
   const [query, setQuery] = useState("");
+  const [view, setView] = useState<"video" | "all">("video");
 
   const term = query.trim().toLowerCase();
   const results = moments.filter(
@@ -32,7 +33,27 @@ export function MomentExplorer({ moments }: { moments: Moment[] }) {
         </select>
       </div>
       <p role="status" className="mb-4 font-mono text-xs uppercase text-muted">{results.length} moments</p>
-      {[...new Set(results.map((m) => m.videoId))].map((videoId) => {
+      <div role="group" aria-label="View" className="mb-4 flex gap-6 border-b border-white/10">
+        {([["video", "By video"], ["all", "All moments"]] as const).map(([value, name]) => (
+          <button key={value} type="button" onClick={() => setView(value)} aria-pressed={view === value} className="cursor-pointer border-b-2 border-transparent py-2 font-mono text-xs uppercase tracking-wider text-muted hover:text-accent aria-pressed:border-accent aria-pressed:text-inherit">
+            {name}
+          </button>
+        ))}
+      </div>
+      {view === "all" && (
+        <ul className="divide-y divide-white/10">
+          {results.map((m) => (
+            <li key={m.id}>
+              <Link href={`/watch/${m.videoId}?t=${m.seconds}`} className="flex items-baseline gap-4 py-3 hover:text-accent">
+                <span className="w-12 shrink-0 font-mono text-sm text-accent">{m.time}</span>
+                <span className="flex-1">{m.label}</span>
+                <span className="text-right text-xs text-muted">{m.game} · {m.category}<span className="hidden sm:inline"> · {m.creator}</span></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      {view === "video" && [...new Set(results.map((m) => m.videoId))].map((videoId) => {
         const group = results.filter((m) => m.videoId === videoId);
         const { youtubeId, videoTitle, creator, game } = group[0];
         return (
