@@ -22,7 +22,7 @@ export function Header() {
       <nav
         className={`pointer-events-auto mx-auto flex items-center justify-between gap-4 border transition-all duration-300 motion-reduce:transition-none ${
           scrolled
-            ? "mt-2 h-12 max-w-[min(24rem,calc(100%-2rem))] rounded-full border-white/15 bg-surface px-5"
+            ? "mt-2 h-12 max-w-[min(24rem,calc(100%-2rem))] rounded-full border-white/20 bg-surface/65 px-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_8px_24px_rgb(0_0_0/0.35)] backdrop-blur-xl backdrop-saturate-150"
             : "h-full max-w-6xl rounded-none border-transparent px-4"
         }`}
       >
@@ -30,7 +30,7 @@ export function Header() {
           <span aria-hidden className="rounded-sm bg-accent px-1.5 text-sm font-bold text-black">GG</span>
           GameDEV Clips
         </Link>
-        <Link href="/#discover" className="text-sm text-muted hover:text-accent">Discover</Link>
+        <Link href="/#discover" className={`text-sm hover:text-accent ${scrolled ? "" : "text-muted"}`}>Discover</Link>
       </nav>
     </header>
   );
